@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Growth Checker – Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Top navigation bar -->
+  <nav class="navbar">
+    <span class="nav-logo">📈 Growth Checker</span>
+    <div class="nav-right">
+      <!-- Shows the logged-in user's name (set from localStorage) -->
+      <span id="welcomeUser">Hello, User!</span>
+      <!-- Logout clears session and goes back to auth -->
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <!-- LEFT SIDE: Add New Stage Form -->
+    <div class="form-card">
+      <h2>➕ Add New Stage</h2>
+
+      <label>Stage Description</label>
+      <textarea id="stageDesc" rows="3" placeholder="What happened in this stage?"></textarea>
+
+      <label>Date</label>
+      <input type="date" id="stageDate" />
+
+      <label>Upload File (optional)</label>
+      <input type="file" id="stageFile" />
+
+      <!-- Status message shown after submit (green = success, red = error) -->
+      <p class="status-msg" id="formStatus"></p>
+
+      <button class="btn-primary full-width" onclick="addStage()">Add Stage</button>
+    </div>
+
+    <!-- RIGHT SIDE: Timeline of all stages -->
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <h2>🗂️ Project Timeline</h2>
+        <!-- Export button to download timeline as .txt file -->
+        <button class="btn-export" onclick="exportTimeline()">⬇ Export</button>
+      </div>
+
+      <!-- Shown while waiting for backend response -->
+      <p id="loadingMsg">Loading stages...</p>
+
+      <!-- Stage cards are injected here by dashboard.js -->
+      <div id="timelineList"></div>
+    </div>
+
+  </div>
+
+  <!-- EDIT MODAL — hidden by default, shown when user clicks Edit on a stage -->
+  <div id="editModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <h3>✏️ Edit Stage</h3>
+
+      <label>Description</label>
+      <textarea id="editDesc" rows="3"></textarea>
+
+      <label>Date</label>
+      <input type="date" id="editDate" />
+
+      <!-- Status message inside modal -->
+      <p class="status-msg" id="editStatus"></p>
+
+      <div class="modal-btns">
+        <!-- Save changes calls PUT /update-stage/:id -->
+        <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
+        <!-- Cancel just closes the modal -->
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Growth Checker – Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-box">
+
+    <!-- App name at top -->
+    <h2 class="auth-title">📈 Growth Checker</h2>
+
+    <!-- Toggle buttons to switch between Login and Signup -->
+    <div class="toggle-btns">
+      <button id="showLogin" class="toggle-btn active" onclick="showForm('login')">Login</button>
+      <button id="showSignup" class="toggle-btn" onclick="showForm('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <h3>Welcome Back!</h3>
+
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" />
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" />
+
+      <!-- Small error message area -->
+      <p class="error-msg" id="loginError"></p>
+
+      <button class="btn-primary full-width" onclick="handleLogin()">Login</button>
+    </div>
+
+    <!-- SIGNUP FORM (hidden by default) -->
+    <div id="signupForm" style="display:none;">
+      <h3>Create Account</h3>
+
+      <label>Name</label>
+      <input type="text" id="signupName" placeholder="Your full name" />
+
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="you@example.com" />
+
+      <label>Password</label>
+      <input type="password" id="signupPassword" placeholder="Create a password" />
+
+      <!-- Small error message area -->
+      <p class="error-msg" id="signupError"></p>
+
+      <button class="btn-primary full-width" onclick="handleSignup()">Sign Up</button>
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

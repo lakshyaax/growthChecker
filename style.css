@@ -1,0 +1,474 @@
+/* =============================================
+   style.css — Growth Checker
+   One stylesheet for all three pages
+   ============================================= */
+
+/* --- Reset & Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* =============================================
+   WELCOME PAGE (index.html)
+   ============================================= */
+.welcome-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a73e8, #0d47a1);
+  min-height: 100vh;
+}
+
+/* The centered white card */
+.welcome-box {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 16px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Big emoji icon at top */
+.logo-circle {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+/* App name */
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a73e8;
+  margin-bottom: 10px;
+}
+
+/* Subtitle line */
+.tagline {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* =============================================
+   AUTH PAGE (auth.html)
+   ============================================= */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f4f8;
+  min-height: 100vh;
+}
+
+/* White card box */
+.auth-box {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 380px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* "Growth Checker" heading at top of auth */
+.auth-title {
+  text-align: center;
+  font-size: 22px;
+  color: #1a73e8;
+  margin-bottom: 20px;
+}
+
+/* Login / Signup toggle bar */
+.toggle-btns {
+  display: flex;
+  border: 2px solid #1a73e8;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a73e8;
+  transition: background 0.2s;
+}
+
+/* Active toggle looks filled */
+.toggle-btn.active {
+  background: #1a73e8;
+  color: white;
+}
+
+/* Form section heading */
+.auth-box h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* All form labels */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+/* All text inputs, date, file, textarea */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* Blue border when input is focused */
+input:focus,
+textarea:focus {
+  border-color: #1a73e8;
+}
+
+/* Small red error message */
+.error-msg {
+  color: #e53935;
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+/* =============================================
+   SHARED BUTTONS
+   ============================================= */
+
+/* Blue primary button */
+.btn-primary {
+  background: #1a73e8;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #1558b0;
+}
+
+/* Makes a button stretch full width */
+.full-width {
+  width: 100%;
+}
+
+/* =============================================
+   DASHBOARD PAGE (dashboard.html)
+   ============================================= */
+
+/* Top nav bar */
+.navbar {
+  background: #1a73e8;
+  color: white;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+/* Logout button in navbar */
+.btn-logout {
+  background: white;
+  color: #1a73e8;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-logout:hover {
+  background: #e8f0fd;
+}
+
+/* Two-column layout: form on left, timeline on right */
+.dashboard-container {
+  display: flex;
+  gap: 24px;
+  padding: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* White card for the Add Stage form */
+.form-card {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  width: 340px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+
+.form-card h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* Green/red status message after adding a stage */
+.status-msg {
+  font-size: 13px;
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+/* White card for the timeline */
+.timeline-card {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  flex: 1;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Header row of timeline card (title + export button) */
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.timeline-header h2 {
+  font-size: 18px;
+  color: #333;
+}
+
+/* Export button */
+.btn-export {
+  background: #e8f0fd;
+  color: #1a73e8;
+  border: 1.5px solid #1a73e8;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-export:hover {
+  background: #d2e3fc;
+}
+
+/* Loading text */
+#loadingMsg {
+  color: #888;
+  font-size: 14px;
+}
+
+/* =============================================
+   TIMELINE STAGE CARDS
+   ============================================= */
+
+/* Each stage is one card */
+.stage-card {
+  border-left: 4px solid #1a73e8;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  background: #f8faff;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Date shown at top of each stage */
+.stage-date {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+/* Description text */
+.stage-desc {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* Link to uploaded file */
+.stage-file a {
+  font-size: 13px;
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.stage-file a:hover {
+  text-decoration: underline;
+}
+
+/* Empty state message */
+.empty-msg {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+/* =============================================
+   EDIT / DELETE BUTTONS on each stage card
+   ============================================= */
+
+/* Row that holds the Edit and Delete buttons */
+.stage-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Edit button — blue outline style */
+.btn-edit {
+  background: white;
+  color: #1a73e8;
+  border: 1.5px solid #1a73e8;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-edit:hover {
+  background: #e8f0fd;
+}
+
+/* Delete button — red outline style */
+.btn-delete {
+  background: white;
+  color: #e53935;
+  border: 1.5px solid #e53935;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: #fdecea;
+}
+
+/* =============================================
+   EDIT MODAL
+   ============================================= */
+
+/* Dark overlay that covers the whole screen */
+.modal-overlay {
+  position: fixed;        /* stays on top even when scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* make sure it's above everything */
+}
+
+/* The white modal box in the center */
+.modal-box {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* Row of buttons at the bottom of modal */
+.modal-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Gray cancel button */
+.btn-cancel {
+  background: #f0f0f0;
+  color: #555;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #e0e0e0;
+}
+
+/* =============================================
+   RESPONSIVE — stack on small screens
+   ============================================= */
+@media (max-width: 700px) {
+  .dashboard-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .form-card {
+    width: 100%;
+  }
+
+  .modal-box {
+    width: 90%;
+    padding: 24px;
+  }
+}
